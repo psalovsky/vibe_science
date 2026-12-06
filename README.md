@@ -2,7 +2,7 @@
 
 **From a scientific intuition to a reproducible experiment.**
 
-[Discuss and collaborate](https://github.com/psalovsky/vibe_science/issues)
+[Discuss and collaborate](https://github.com/psalovsky/vibe_science/issues) · [Vibe Science Oracle — open community build](https://github.com/psalovsky/vibe_science/issues/6) · [Website source and specification](docs/website-spec.md)
 
 ## A new way to participate in science
 
@@ -65,5 +65,5 @@ English is the working language of this repository, including research notes, do
 
 ---
 
-*Initiator: [Pavel Salovskii](https://github.com/psalovsky).*  
+*Initiator: [Pavel Salovskii](https://github.com/psalovsky) · [psalovsky@gmail.com](mailto:psalovsky@gmail.com).*  
 *The original service concept was recorded on October 28, 2026. This README expands it into a public research manifesto on December 6, 2026.*
