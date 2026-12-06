@@ -44,6 +44,10 @@ Access to physical laboratories may be commercial, collaborative or competitive;
 | --- | --- |
 | [Vortex plasma confinement and self-stabilization](research/plasma/2026-12-06-vortex-plasma-confinement.md) | Hypothesis and proposed numerical experiments; not verified |
 
+## Published preprint
+
+- Pavel Salovskii and Iuliia Gorshkova. [Automatic Ontology Construction Using LLMs as an External Layer of Memory, Verification, and Planning for Hybrid Intelligent Systems](https://arxiv.org/abs/2604.20795) (April 22, 2026). [Research discussion](https://github.com/psalovsky/vibe_science/issues/8). Preliminary evidence; independent replication remains open.
+
 ## An invitation to dialogue and collaboration
 
 We invite scientists, engineers, experimentalists, software developers, laboratory and robotics teams, independent researchers and anyone interested in the scientific method to participate.

@@ -7,20 +7,20 @@ An illustrated open-science magazine for researchers, students, engineers, AI bu
 
 ## V1 information architecture
 - Home: illustrated hero, purpose, calls to explore and propose an idea.
-- Research: responsive cards linking to canonical GitHub discussions, curated descriptions and scientific status for the initial six entries; future issues use a safe generic card and an unclassified research status.
+- Research: responsive cards linking to canonical GitHub discussions, curated descriptions and scientific status for the initial eight entries; future issues use a safe generic card and an unclassified research status.
 - Manifesto: principles and full repository README.
 - Oracle: community project concept and open implementation call (issue #6).
 - Join: contribution instructions, repository, initiator email and GitHub profile.
 
 ## Visual system
-Dark navy and graphite (#101b2c, #17263a), mint (#73eed8), violet (#b8a7ff), light text; editorial typography and generous spacing; grid, orbital paths and original vector/CSS scientific motifs. The initial six illustrations are conceptual artwork, not data visualizations or scientific evidence. Each research card uses a distinct motif. No remote image dependency, no paid font, no tracker. Responsive layout, keyboard focus, descriptive link labels, reduced-motion support.
+Dark navy and graphite (#101b2c, #17263a), mint (#73eed8), violet (#b8a7ff), light text; editorial typography and generous spacing; grid, orbital paths and original vector/CSS scientific motifs. The initial eight illustrations are conceptual artwork, not data visualizations or scientific evidence. Each research card uses a distinct motif. No remote image dependency, no paid font, no tracker. Responsive layout, keyboard focus, descriptive link labels, reduced-motion support.
 
 ## Implementation
 Static HTML/CSS/JavaScript served from /docs via GitHub Pages. No server, API key, build dependencies or Oracle backend in V1. GitHub Issues are the source of truth for discussions. Fetch the public issues API at page load, paginate up to 10 pages (1,000 API items), exclude pull requests, render new issues as plain text, link to GitHub, and show a static initial catalog on API/network/rate-limit failure or without JavaScript. GitHub open/closed state is a discussion state, not evidence of scientific validation. Curated card titles, summaries and scientific status for the initial entries are manually maintained. New discussions appear on a page reload if the public API succeeds; there is no real-time push or scheduled sync. Only public Vibe Science issues are read.
 
 ## Acceptance checks
 - Page loads from a subpath and assets use relative URLs.
-- Six initial topics available without JavaScript, including Oracle.
+- Eight initial topics available without JavaScript, including Oracle.
 - Future public issues visible after reload; PRs excluded; API text safely rendered; API failure retains catalog.
 - Search, navigation, external links, contact and mobile layout work.
 - No private repository data, credentials or unsupported scientific claims.
