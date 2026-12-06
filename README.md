@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://psalovsky.github.io/vibe_science/"><img src="docs/assets/vibe-science-logo.webp" alt="Vibe Science: a winged atom" width="360"></a>
+</p>
+
 # Vibe Science
 
 **From a scientific intuition to a reproducible experiment.**
