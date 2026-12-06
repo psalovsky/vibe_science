@@ -2,7 +2,7 @@
 
 **From a scientific intuition to a reproducible experiment.**
 
-[Discuss and collaborate](https://github.com/psalovsky/vibe_science/issues) · [Vibe Science Oracle — open community build](https://github.com/psalovsky/vibe_science/issues/6) · [Website source and specification](docs/website-spec.md)
+[Official website](https://psalovsky.github.io/vibe_science/) · [Discuss and collaborate](https://github.com/psalovsky/vibe_science/issues) · [Vibe Science Oracle — open community build](https://github.com/psalovsky/vibe_science/issues/6) · [Website source and specification](docs/website-spec.md)
 
 ## A new way to participate in science
 
