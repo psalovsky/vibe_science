@@ -112,9 +112,9 @@ def main():
     if str(number) in external:
         print("Publication held: already published or scheduled via another provider. Reconcile the external record before removing this hold.")
         return
-    key, channel = os.environ.get("BUFFER_API_KEY"), os.environ.get("BUFFER_X_CHANNEL_ID")
-    if not key or not channel:
-        raise RuntimeError("Configure Buffer credentials and the dedicated X channel first.")
+    from buffer_channel import resolve_channel
+    key = os.environ.get("BUFFER_API_KEY")
+    channel = resolve_channel(key, os.environ.get("BUFFER_X_CHANNEL_ID"))
     # Use issue #6 (the community project) as the receipt ledger for the one-time intro.
     ledger = number or 6
     marker = f"<!-- vibe-science-x:v1:{number} -->"
