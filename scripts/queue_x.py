@@ -107,6 +107,11 @@ def main():
     if dry or os.environ.get("X_AUTOPUBLISH_ENABLED") != "true":
         print("PREVIEW ONLY: " + post)
         return
+    # Explicit migration holds: do not duplicate posts already published or scheduled elsewhere.
+    external = json.loads(Path("social/x-external-publications.json").read_text())
+    if str(number) in external:
+        print("Publication held: already published or scheduled via another provider. Reconcile the external record before removing this hold.")
+        return
     key, channel = os.environ.get("BUFFER_API_KEY"), os.environ.get("BUFFER_X_CHANNEL_ID")
     if not key or not channel:
         raise RuntimeError("Configure Buffer credentials and the dedicated X channel first.")

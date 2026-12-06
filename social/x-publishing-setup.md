@@ -1,15 +1,20 @@
 # Vibe Science on X — publishing setup
 
-Status: workflow and launch copy prepared; no connected X account or live delivery verified.
+Status: X account @VibeScience_ verified through vidIQ. Buffer workflow prepared, but Buffer connection and live delivery through Buffer are not yet verified.
 
-Display name: Vibe Science. Suggested username: @VibeScience (availability not verified); alternatives @VibeScienceLab, @VibeSciOpen. Bio: Open science for curious minds. AI-assisted research, bold hypotheses, reproducible experiments. Curiosity is the starting point. Evidence is the deciding factor.
+Display name: Vibe Science. Actual username: @VibeScience_. Bio: Open science for curious minds. AI-assisted research, bold hypotheses, reproducible experiments. Curiosity is the starting point. Evidence is the deciding factor.
 
 ## One-time setup (owner)
-1. Register the dedicated X account at https://x.com/i/flow/signup and verify it. Set the profile name, bio, and website (https://psalovsky.github.io/vibe_science/ when live, otherwise the repository URL). Configure any required automation disclosure and human-managed account association: https://help.x.com/en/using-x/automated-account-labels .
+1. Sign in to the existing dedicated X account https://x.com/VibeScience_ in the browser. Configure any required automation disclosure and human-managed account association: https://help.x.com/en/using-x/automated-account-labels .
 2. Create/sign into https://buffer.com/ and connect **only the intended Vibe Science X channel**. Configure a posting schedule (e.g. one or two slots/day). Review applicable plan/queue/API limits and the X automation rules: https://help.x.com/en/rules-and-policies/x-automation .
 3. Create a Buffer API key with permission to create posts: https://support.buffer.com/en-us/articles/how-to-create-your-buffer-api-key-ShIgYVwM6j . Obtain the dedicated X channel ID via Buffer's API explorer (https://developers.buffer.com/) or channel list. Verify its platform and handle before proceeding.
 4. In repository Settings → Secrets and variables → Actions, create repository secret BUFFER_API_KEY and repository variable BUFFER_X_CHANNEL_ID. Never commit or paste the API key into chat. Set repository variable X_AUTOPUBLISH_ENABLED to true only after verification and owner approval. Leave it unset/false to disable sending.
-5. In Actions → Queue Vibe Science posts on X → Run workflow (main), select issue_number 0 (intro) and dry_run true. Inspect preview. Once ready, run with dry_run false; verify Buffer queue and eventual X publication. Queue initial issues 1–7 using one manual run per issue, keeping posting frequency within the channel's limits. The launch text is in social/x-launch-posts.json. Do not separately post the same text manually and via the workflow.
+5. In Actions → Queue Vibe Science posts on X → Run workflow (main), select issue_number 2 and dry_run true. Inspect preview. After Buffer is connected and the channel verified, enable X_AUTOPUBLISH_ENABLED, run issue 2 with dry_run false, and verify queue acceptance and eventual X publication. Queue issues 3–8 individually after the first successful test. Use one daily posting slot at 10:00 Europe/Stockholm, starting December 8, 2026 or the next available future date. Do not separately post the same text manually and via the workflow.
+
+## Migration from vidIQ (December 6, 2026)
+The introductory post was published at https://x.com/i/status/2129655980090700036. Issue #1 was accepted for scheduling by vidIQ for December 7 at 09:00 UTC. Keep both out of Buffer, including when a manual workflow is run. The file social/x-external-publications.json enforces these holds. Verify issue #1 after its scheduled time; if it fails, reconcile on X and vidIQ before removing its hold. Issues #2–8 remain unsent drafts in vidIQ; do not activate them there. Buffer should send only those seven remaining posts and future authorized issues. No further vidIQ credits are required for Buffer delivery.
+
+Buffer Free: up to three connected channels and ten queued posts per channel, with one API key and a documented API allowance of 1,000 requests per connected channel per 30 days (up to 3,000). Review https://buffer.com/pricing for current terms. A published post frees its queue slot.
 
 ## Automatic mode
 New issues authored by psalovsky queue once on creation; external contributions queue only when the owner adds the share-on-x label. Create the label in GitHub if using that path. Titles are rendered as neutral research discussion announcements (no invented scientific conclusion), and curated launch texts are used for existing topics. No automatic mentions, replies, follows or re-posting on edits. Only the canonical public Vibe Science repository is used. Automation does not use or disclose private research repositories.
