@@ -21,7 +21,12 @@ def resolve_target(key):
             if (channel["service"] != "linkedin" or channel["name"].strip() != "Vibe Science"
                     or str(channel["serviceId"]) not in {PAGE_ID, "urn:li:organization:" + PAGE_ID}
                     or any(channel[field] for field in ("isDisconnected", "isLocked", "isQueuePaused"))):
-                raise RuntimeError("Configured Buffer channel is not the active Vibe Science LinkedIn page.")
+                raise RuntimeError(
+                    "Vibe Science channel verification failed: "
+                    f"service={channel['service']!r}, name={channel['name']!r}, "
+                    f"serviceId={channel['serviceId']!r}, disconnected={channel['isDisconnected']}, "
+                    f"locked={channel['isLocked']}, paused={channel['isQueuePaused']}."
+                )
             return org["id"]
     raise RuntimeError("Vibe Science LinkedIn channel is unavailable to this Buffer API key.")
 
