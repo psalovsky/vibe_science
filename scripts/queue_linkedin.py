@@ -41,6 +41,16 @@ def main():
         return
     inputs = event.get("inputs") or {}
     number = int(inputs["issue_number"] if manual else event["issue"]["number"])
+    dry = (str(inputs.get("dry_run", "true")).lower() != "false" if manual
+           else os.environ.get("LINKEDIN_AUTOPUBLISH_ENABLED") != "true")
+    if manual and number == -1:
+        for launch_number in (0, 2, 3, 4, 5, 6, 7, 8, 1):
+            queue_issue(launch_number, dry, immediate=launch_number == 0)
+        return
+    queue_issue(number, dry)
+
+
+def queue_issue(number, dry, immediate=False):
     if number < 0:
         raise ValueError("Invalid issue number")
     issue = gh(f"/issues/{number}") if number else {}
@@ -72,12 +82,11 @@ def main():
         raise RuntimeError("BUFFER_API_KEY secret is missing.")
     org = resolve_target(key)
     rows = scheduled(key, CHANNEL_ID, org)
-    due = next_slot(rows)
-    if (manual and str(inputs.get("dry_run", "true")).lower() != "false"
-            or os.environ.get("LINKEDIN_AUTOPUBLISH_ENABLED") != "true"):
-        print(f"PREVIEW ONLY ({due})\n{post}\nAssets: {assets}")
+    due = None if immediate else next_slot(rows)
+    if dry:
+        print(f"PREVIEW ONLY ({due or 'immediate'})\n{post}\nAssets: {assets}")
         return
-    if len(rows) >= 10:
+    if not immediate and len(rows) >= 10:
         raise RuntimeError("The LinkedIn queue has reached its free-plan capacity.")
     ledger = number or 6
     marker = f"<!-- vibe-science-linkedin:v1:{number} -->"
@@ -87,16 +96,19 @@ def main():
     receipt = gh(f"/issues/{ledger}/comments", {
         "body": marker + "\nLinkedIn submission pending. Reconcile in Buffer before clearing this receipt."
     })
-    result = request(BUFFER, key, {"query": MUTATION, "variables": {"input": {
+    result = request(BUFFER, key, {"query": MUTATION.replace("id dueAt", "id dueAt status assets { source }"), "variables": {"input": {
         "text": post, "channelId": CHANNEL_ID, "schedulingType": "automatic",
-        "mode": "customScheduled", "dueAt": due, "assets": assets, "tagIds": [],
+        "mode": "shareNow" if immediate else "customScheduled",
+        **({"dueAt": due} if due else {}), "assets": assets, "tagIds": [],
         "needsApproval": False, "aiAssisted": True,
     }}})
     created = (result.get("data") or {}).get("createPost") or {}
     record = created.get("post") or {}
     if result.get("errors") or not record.get("id"):
         raise RuntimeError("Buffer did not confirm submission. Reconcile the pending receipt before retrying.")
-    summary = f"Queued on LinkedIn for {record.get('dueAt')}. Buffer post ID: {record['id']}."
+    summary = (f"Issue #{number}: Buffer accepted post {record['id']} "
+               f"(status={record.get('status')}, due={record.get('dueAt')}, "
+               f"attachments={len(record.get('assets') or [])}).")
     gh(f"/issues/comments/{receipt['id']}", {"body": marker + "\n" + summary}, method="PATCH")
     print(summary)
 
