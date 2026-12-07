@@ -5,8 +5,8 @@
     "url": "https://x.com/i/status/2129655980090700036"
   },
   "1": {
-    "status": "scheduled",
+    "status": "published",
     "provider": "vidIQ",
-    "scheduledFor": "2026-12-07T09:00:00Z"
+    "url": "https://x.com/i/status/2129863654250082323"
   }
 }

@@ -94,6 +94,11 @@ def main():
         return
     manual = name == "workflow_dispatch"
     number = int(event["inputs"]["issue_number"]) if manual else int(event["issue"]["number"])
+    dry = manual and str(event["inputs"].get("dry_run", "true")).lower() != "false"
+    queue_issue(number, dry)
+
+
+def queue_issue(number, dry=False):
     if number < 0:
         raise ValueError("Invalid issue number")
     issue = gh(f"/issues/{number}") if number else {}
@@ -103,7 +108,6 @@ def main():
     post = make_post(number, issue, curated)
     if weighted(post) > 280:
         raise ValueError("Post exceeds X length limit")
-    dry = manual and str(event["inputs"].get("dry_run", "true")).lower() != "false"
     if dry or os.environ.get("X_AUTOPUBLISH_ENABLED") != "true":
         print("PREVIEW ONLY: " + post)
         return
@@ -112,20 +116,25 @@ def main():
     if str(number) in external:
         print("Publication held: already published or scheduled via another provider. Reconcile the external record before removing this hold.")
         return
-    from buffer_channel import resolve_channel
+    from buffer_channel import resolve_target
+    from buffer_daily import scheduled, next_slot
     key = os.environ.get("BUFFER_API_KEY")
-    channel = resolve_channel(key, os.environ.get("BUFFER_X_CHANNEL_ID"))
+    channel, org = resolve_target(key, os.environ.get("BUFFER_X_CHANNEL_ID"))
     # Use issue #6 (the community project) as the receipt ledger for the one-time intro.
     ledger = number or 6
     marker = f"<!-- vibe-science-x:v1:{number} -->"
     if existing_receipt(ledger, marker):
         print("Publication already claimed; check receipt/Buffer queue. No duplicate submission.")
         return
+    rows = scheduled(key, channel, org)
+    if any(p.get("text") == post for p in rows):
+        raise RuntimeError("Matching post already exists in Buffer; reconcile before submitting.")
+    due_at = next_slot(rows)
     # Reserve BEFORE the external mutation. An ambiguous timeout never causes an automatic retry.
     receipt = gh(f"/issues/{ledger}/comments", {"body": marker + "\nX queue submission pending. If interrupted, reconcile in Buffer before clearing this receipt."})
     result = request(BUFFER, key, {"query": MUTATION, "variables": {"input": {
         "text": post, "channelId": channel, "schedulingType": "automatic",
-        "mode": "addToQueue", "assets": [], "tagIds": [], "needsApproval": False,
+        "mode": "customScheduled", "dueAt": due_at, "assets": [], "tagIds": [], "needsApproval": False,
         "aiAssisted": True
     }}})
     created = (result.get("data") or {}).get("createPost") or {}
@@ -133,7 +142,7 @@ def main():
     if result.get("errors") or not record.get("id"):
         raise RuntimeError("Buffer did not confirm queue submission; inspect Buffer and reconcile the pending receipt before retrying.")
     gh(f"/issues/comments/{receipt['id']}", {"body": marker + "\nQueued in Buffer for X. Buffer post ID: " + str(record["id"]) + "; scheduled: " + str(record.get("dueAt")) + ". Queue acceptance is not confirmation of publication."}, method="PATCH")
-    print("Buffer confirmed queue submission.")
+    print(f"Issue #{number}: Buffer confirmed queue submission; scheduled {record.get('dueAt')}.")
 
 
 if __name__ == "__main__":
