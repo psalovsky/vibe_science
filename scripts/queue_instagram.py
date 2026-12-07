@@ -93,7 +93,7 @@ def queue_issue(number, dry, immediate=False):
     if not immediate and len(rows) >= 10:
         raise RuntimeError("The Instagram queue has reached its free-plan capacity.")
     ledger = number or 6
-    marker = f"<!-- vibe-science-instagram:v1:{number} -->"
+    marker = f"<!-- vibe-science-instagram:v{2 if number == 0 else 1}:{number} -->"
     if existing_receipt(ledger, marker) or any(row.get("text") == post for row in rows):
         print("Already queued or claimed. Check Buffer before clearing any receipt.")
         return
@@ -105,12 +105,13 @@ def queue_issue(number, dry, immediate=False):
         "mode": "shareNow" if immediate else "customScheduled",
         **({"dueAt": due} if due else {}), "assets": assets, "tagIds": [],
         "needsApproval": False, "aiAssisted": True,
-        "metadata": {"instagram": {"type": "post"}},
+        "metadata": {"instagram": {"type": "post", "shouldShareToFeed": True, "isAiGenerated": True}},
     }}})
     created = (result.get("data") or {}).get("createPost") or {}
     record = created.get("post") or {}
     if result.get("errors") or not record.get("id"):
-        raise RuntimeError("Buffer did not confirm submission. Reconcile the pending receipt before retrying.")
+        details = result.get("errors") or created.get("message") or "No post ID returned"
+        raise RuntimeError(f"Buffer did not confirm submission: {details}. Reconcile before retrying.")
     summary = (f"Issue #{number}: Buffer accepted post {record['id']} "
                f"(status={record.get('status')}, due={record.get('dueAt')}, "
                f"attachments={len(record.get('assets') or [])}).")
