@@ -18,7 +18,7 @@ def resolve_target(key):
         for channel in query(key, graphql)["channels"]:
             if channel["id"] != CHANNEL_ID:
                 continue
-            if (channel["service"] != "linkedin" or channel["name"].strip() != "Vibe Science"
+            if (channel["service"] != "linkedin" or channel["name"].strip() != "vibe-science-research"
                     or str(channel["serviceId"]) not in {PAGE_ID, "urn:li:organization:" + PAGE_ID}
                     or any(channel[field] for field in ("isDisconnected", "isLocked", "isQueuePaused"))):
                 raise RuntimeError(
