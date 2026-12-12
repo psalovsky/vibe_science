@@ -5,3 +5,4 @@
 
 /* Official winged-atom identity */
 .brand{display:inline-flex;align-items:center;gap:7px}.brand-icon{width:44px;height:44px;object-fit:contain;border-radius:8px;display:block}.brand-wordmark{color:var(--ink)}.brand-wordmark span{color:var(--mint)}.hero-art.brand-hero{display:grid;place-items:center;background:#050721;border:1px solid var(--line);aspect-ratio:1/1;max-height:550px}.hero-art.brand-hero img{display:block;width:100%;height:100%;object-fit:contain}.hero-art.brand-hero{max-width:100%}@media(max-width:520px){.hero-art.brand-hero{max-height:none}.brand-icon{width:36px;height:36px}}
+.disc{background:radial-gradient(ellipse,#25505a,#14253a)}

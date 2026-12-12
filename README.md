@@ -47,6 +47,7 @@ Access to physical laboratories may be commercial, collaborative or competitive;
 | Topic | Status |
 | --- | --- |
 | [Vortex plasma confinement and self-stabilization](research/plasma/2026-12-06-vortex-plasma-confinement.md) | Hypothesis and proposed numerical experiments; not verified |
+| [Talaris — flying-disc experiments](https://talaris-journal.up.railway.app/) ([overview](https://psalovsky.github.io/vibe_science/research/talaris-flying-disc.html)) | Numerical experiments with published failures; no physical validation; calculations paused |
 
 ## Published preprint
 

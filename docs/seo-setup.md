@@ -1,6 +1,6 @@
 # Search indexing
 
-The homepage and eight curated research overview pages have unique canonical URLs, crawlable HTML, titles, descriptions, and internal links. The sitemap lists those nine pages. GitHub Issues remain the canonical discussion records; the website pages are editorial summaries. Future issues appear in the live catalog; a curated research page and sitemap entry should be added for each selected new direction.
+The homepage and nine curated research overview pages have unique canonical URLs, crawlable HTML, titles, descriptions, and internal links. The sitemap lists those ten pages. GitHub Issues remain the canonical discussion records; the website pages are editorial summaries. Future issues appear in the live catalog; a curated research page and sitemap entry should be added for each selected new direction.
 
 ## Google Search Console
 

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talaris — Flying-Disc Experiments | Vibe Science</title>
+<meta name="description" content="Open experiment journal of a 4 m flying disc with eight built-in rotors: simulation results, failed checks and model limits.">
+<link rel="canonical" href="https://psalovsky.github.io/vibe_science/research/talaris-flying-disc.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vibe Science">
+<meta property="og:title" content="Talaris — Flying-Disc Experiments | Vibe Science">
+<meta property="og:description" content="Open experiment journal of a 4 m flying disc with eight built-in rotors: simulation results, failed checks and model limits.">
+<meta property="og:url" content="https://psalovsky.github.io/vibe_science/research/talaris-flying-disc.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css"><link rel="icon" type="image/png" href="../assets/vibe-science-icon.png">
+<link rel="apple-touch-icon" href="../assets/vibe-science-icon.png">
+<meta property="og:image" content="https://psalovsky.github.io/vibe_science/assets/vibe-science-icon.png">
+<meta property="og:image:alt" content="Vibe Science winged atom emblem">
+</head><body>
+<header class="wrap nav"><a class="brand" href="../"><img class="brand-icon" src="../assets/vibe-science-icon.png" alt="" width="44" height="44"><span class="brand-wordmark">VIBE<span>SCIENCE</span></span></a><nav aria-label="Main navigation"><a href="../#research">Research</a><a href="../#about">Manifesto</a><a href="../#join">Join</a><a href="https://github.com/psalovsky/vibe_science">GitHub ↗</a></nav></header>
+<main class="wrap section research-detail"><p class="eyebrow">Aerodynamics / OPEN JOURNAL</p><h1>Talaris — Flying-Disc Experiments</h1><p class="science-status">Numerical experiments · No physical validation</p><p class="lead">Open experiment journal of a 4 m flying disc with eight built-in rotors: simulation results, failed checks and model limits.</p>
+<h2>The question</h2><p>Can a disc-shaped aircraft with rotors built into its body fly, glide and stay controllable? Talaris tests this step by step, from shape and airflow to flight and control. Pass and fail criteria are set before each check, and failed checks stay on record.</p>
+<h2>What has been computed</h2><p>Hover passed in 20 of 20 runs of a simplified numerical flight model that leaves out the aerodynamics of the body. The solvers were first checked on problems with known answers: smooth and turbulent flow over a flat plate, and flight mechanics against JSBSim.</p>
+<h2>What did not work</h2><p>The circular wing failed its convergence check: induced drag still changed by 7.27% against a 5% limit. Drag of a plain thick disc keeps falling as the grid gets finer, from 0.193 to 0.114, so it is not settled yet.</p>
+<h2>Limits</h2><p>Every result comes from computer models. No prototype has been built or flown, and no aerodynamic advantage over a wing has been shown. Calculations are currently paused; the journal shows data as of November 7, 2026. This project is separate from the <a href="talaris-space.html">Talaris Space</a> spacecraft concept.</p>
+<h2>Next steps</h2><p>Get a stable drag value, then compare glide, trim and stability of the unpowered disc with a flying wing. Only then separate the effects of the ducts and rotors.</p>
+<div class="actions"><a class="button primary" href="https://talaris-journal.up.railway.app/">Open the experiment journal ↗</a><a class="button outline" href="../#research">All research</a></div>
+<p class="micro">The journal is available in English and Russian and opens after a short automatic browser check.</p></main>
+<footer class="wrap footer"><a href="../">Vibe Science</a><a href="https://github.com/psalovsky">Pavel Salovskii</a><a href="mailto:psalovsky@gmail.com">Contact</a></footer>
+</body></html>

@@ -4,10 +4,10 @@ const base = "https://github.com/" + repository + "/issues/";
 const grid = document.getElementById("research-grid");
 const search = document.getElementById("search");
 const status = document.getElementById("feed-status");
-const initial = [...grid.querySelectorAll("[data-issue]")];
+const initial = [...grid.querySelectorAll("[data-search]")];
 function filter() {
   const q = search.value.toLowerCase().trim();
-  for (const card of grid.querySelectorAll("[data-issue]")) {
+  for (const card of grid.querySelectorAll("[data-search]")) {
     card.hidden = !card.dataset.search.toLowerCase().includes(q);
   }
 }
@@ -50,6 +50,8 @@ async function refresh() {
     const map = new Map(issues.map(x => [String(x.number),x]));
     const fragment = document.createDocumentFragment();
     for (const card of initial) {
+      // Cards without a GitHub issue link to an external journal and always stay.
+      if (!card.dataset.issue) { fragment.append(card); continue; }
       const issue = map.get(card.dataset.issue);
       if (!issue && complete) continue;
       if (issue) {
