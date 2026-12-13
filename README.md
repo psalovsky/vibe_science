@@ -76,3 +76,7 @@ English is the working language of this repository, including research notes, do
 
 *Initiator: [Pavel Salovskii](https://github.com/psalovsky) · [psalovsky@gmail.com](mailto:psalovsky@gmail.com).*  
 *The original service concept was recorded on October 28, 2026. This README expands it into a public research manifesto on December 6, 2026.*
+
+## License
+
+Original material in this repository is licensed under the [Apache License 2.0](LICENSE), unless otherwise noted. Third-party material and linked projects retain their own licenses.
