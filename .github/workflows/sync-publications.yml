@@ -1,0 +1,56 @@
+name: Publish articles from psalovsky/publications
+# Pull model: approved articles are written in the public psalovsky/publications repository.
+# This workflow fetches them once a day (or on a manual run), renders them into docs/articles/
+# and queues the social posts in Buffer with this repository's own secret. Nothing is sent
+# unless the matching repository variable is "true".
+on:
+  schedule:
+    - cron: '41 7 * * *'   # daily, before the 10:00 Europe/Stockholm Buffer slot
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Article folder, e.g. 2026-12-20-my-topic (empty = all approved)"
+        required: false
+        type: string
+      dry_run:
+        description: "Preview only; uncheck to publish"
+        type: boolean
+        default: true
+      only_channels:
+        description: "Optional: comma list of site,x,instagram,linkedin"
+        required: false
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: vibe-publications
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: >-
+      github.repository == 'psalovsky/vibe_science' &&
+      (github.event_name == 'schedule' || github.actor == 'psalovsky')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: psalovsky/publications
+          ref: main
+          path: _publications
+          persist-credentials: false
+      - run: pip install markdown==3.7
+      - name: Publish
+        env:
+          SLUG: ${{ inputs.slug }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          ONLY_CHANNELS: ${{ inputs.only_channels }}
+          SITE_DIR: ${{ github.workspace }}
+          LEDGER_PATH: ${{ github.workspace }}/social/publications-ledger.json
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          SITE_PUBLISH_ENABLED: ${{ vars.SITE_PUBLISH_ENABLED }}
+          X_AUTOPUBLISH_ENABLED: ${{ vars.X_AUTOPUBLISH_ENABLED }}
+          INSTAGRAM_AUTOPUBLISH_ENABLED: ${{ vars.INSTAGRAM_AUTOPUBLISH_ENABLED }}
+          LINKEDIN_AUTOPUBLISH_ENABLED: ${{ vars.LINKEDIN_AUTOPUBLISH_ENABLED }}
+        run: python3 _publications/publisher/publish.py
