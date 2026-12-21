@@ -46,6 +46,7 @@ Access to physical laboratories may be commercial, collaborative or competitive;
 
 | Topic | Status |
 | --- | --- |
+| [Biology · Vaccine Prediction](research/biology/vaccine-prediction/) ([overview](https://psalovsky.github.io/vibe_science/research/vaccine-prediction.html), [discussion](https://github.com/psalovsky/vibe_science/issues/11)) | Open hypothesis · Seasonal influenza and COVID-19 hospital forecasts proposed |
 | [Vortex plasma confinement and self-stabilization](research/plasma/2026-12-06-vortex-plasma-confinement.md) | Hypothesis and proposed numerical experiments; not verified |
 | [Talaris — flying-disc experiments](https://talaris-journal.up.railway.app/) ([overview](https://psalovsky.github.io/vibe_science/research/talaris-flying-disc.html), [GitHub Pages copy](https://psalovsky.github.io/vibe_science/research/talaris-journal/)) | Numerical experiments with published failures; no physical validation; calculations paused |
 
