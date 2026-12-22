@@ -6,25 +6,35 @@
 
 Open community proposal by Pavel Salovskii · 22 December 2026 · No validated forecast or grant award
 
-## What could we know before a wave?
+## Does wider spread always mean milder disease?
 
-If a public health team has to plan a vaccination campaign before cases rise, what can it learn from the weeks when few people visit a doctor? The aim is to see whether those weeks carry information about the coming season beyond what the calendar already tells us.
+**Research programme 0.2 · 22 December 2026 · Open evidence review.** Our primary question is whether the risk of death per infection consistently falls as infections become more widespread. The original conjecture attributes such a decline to viral evolution. Changes in population immunity, detection, care and age distribution could produce similar observations. A trend in a population cannot by itself identify a biological mechanism.
 
-The original intuition is that the earliest detected cases might look especially severe and that illness might appear milder as more infections become visible. There is a simple competing explanation. If hospitals detect the first cases and clinics later record many mild cases, the observed fraction of severe cases can fall even if the risk for each infected person stays the same.
+[Start a review](START.md) · [Secondary hospital forecasting pilot](#secondary-hospital-forecasting-pilot) · [Background and permissions](../vaccine-prediction/sources.md)
 
-A low point in reported cases is a **trough**. It tells us when measured activity was low. It tells us little about an evolutionary equilibrium. Neither a fixed winter cycle nor a steady fall in virulence is assumed. The [evidence review](../vaccine-prediction/sources.md) explains why we examine the two diseases separately.
+A population can have more infections because people have more contact. An increase in infections alone does not measure intrinsic transmissibility. The risk of death among all infected people (IFR), among diagnosed cases (CFR) and among hospital patients has three different denominators. Only the first addresses our primary outcome. Keep each estimate with its population, observation period and uncertainty.
 
-## Three questions with different evidence
+### Three hypotheses to challenge
 
-| Question | What we can check |
-| --- | --- |
-| Can we anticipate hospital demand? | Replay prior seasons in Spain. Compare forecasts with and without primary-care reports. Score the errors in admissions per 100,000 residents. |
-| Would the information arrive in time to help a vaccination campaign? | As a proposed follow-up, document the date when a public campaign plan was announced. Check which reports were already public by that date. A forecast published later could not have informed that announcement. |
-| Can this tell us which vaccine to make? | No. The [WHO influenza recommendations](https://www.who.int/news/item/27-02-2026-recommendations-for-influenza-vaccine-composition-for-the-2026-2027-northern-hemisphere-season) and [COVID-19 review](https://www.who.int/news/item/21-12-2026-statement-on-the-antigen-composition-of-covid-19-vaccines) draw on additional evidence. Hospital statistics alone cannot establish vaccine composition, the risk of death per infection or the cause of a wave. |
+| Claim | What to check in published population studies | What would challenge it |
+| --- | --- | --- |
+| H1. Within each wave, fatality risk per infection falls as incidence rises. | Find studies reporting both infection incidence and IFR for comparable earlier and later groups infected during the same wave. Require comparable follow-up. | One credible counterexample with increasing incidence and a clear rise in IFR contradicts the universal claim. Wide uncertainty leaves the comparison unresolved. |
+| H2. Age composition explains part of an apparent decline. | Compare crude and age-standardised IFR changes for the same population, time windows and reference age distribution. | The decline is equally large or larger after age adjustment. Report possible confounding by immunity and care separately. |
+| H3. Incomplete follow-up makes recent fatality estimates appear lower. | Look for paired preliminary and mature estimates for the same infection period, with unchanged definitions. Check what changed between releases. | The mature estimate is unchanged or lower. If the denominator or method changed too, label the explanation unresolved. |
 
-## Research programme
+### How to review the evidence
 
-**Pilot 0.1 · Spain · first public releases only.** The outcome is the national weekly hospital admission rate per 100,000 residents, evaluated separately for influenza and COVID-19. The first milestone is a credible estimate of how well two simple forecasts perform. The scientific question is whether primary-care reports can improve on them.
+1. **Start with COVID-19.** The [2022 Lancet analysis](https://pubmed.ncbi.nlm.nih.gov/35219376/) describes age standardisation and time variation before vaccination. First check whether it reports the within-wave comparisons needed here. A cross-country difference or an average over several waves cannot settle H1.
+2. **Review influenza separately.** Search published human population studies for the same outcomes. A report of admissions per resident cannot substitute for IFR. For example, the [CDC FluSurv-NET dashboard](https://gis.cdc.gov/GRASP/Fluview/FluHospRates.html) illustrates reporting delays for hospital admissions. It cannot resolve H3 about deaths per infection.
+3. **Record selection before interpretation.** Log the literature search date, search terms, all screened references, reasons for exclusion and overlapping populations. Include contrary findings. Use each paper's wave boundaries and allow time for outcomes to be observed. Exclude comparisons that mix denominators or lack a stated follow-up period.
+4. **Review independently.** Have two readers classify each comparison as consistent, contradictory, inconclusive or ineligible for each claim. Use a published uncertainty interval for the change when available. Do not infer a statistically clear change from point estimates alone. Resolve disagreements with an exact table or passage reference.
+5. **Publish a record of uncertainty.** Report comparisons by disease, period and outcome. Count overlapping studies only once per population and period. Do not pool incompatible estimates. If no eligible study remains, say so. A handful of consistent observations cannot prove an inevitable trend.
+
+The [review by Markov and colleagues](https://www.nature.com/articles/s41579-023-00878-2) gives reason to doubt an inevitable decline in virulence. The narrower population questions above remain subject to review. This programme uses published aggregate evidence only. It cannot predict genetic changes, identify future strains or determine vaccine composition.
+
+## Secondary hospital forecasting pilot
+
+**Pilot 0.1 · Spain · first public releases only.** The outcome is the national weekly hospital admission rate per 100,000 residents, evaluated separately for influenza and COVID-19. The first milestone is a credible estimate of how well two simple forecasts perform. This separate pilot asks whether primary-care reports can improve on them. Its results cannot test H1 through H3.
 
 [Launch instructions for a small language model or a volunteer](START.md) · [Python runner](run.py)
 
@@ -53,7 +63,7 @@ python -B research/biology/vaccines/run.py --demo
 - Score both models on exactly the same weeks. Error equals predicted minus observed rate. Mean absolute error (MAE) measures typical error size. Positive mean signed error (bias) means overprediction. Give each scored season equal weight. Report seasons with no scores separately.
 - A single test season is a pilot. Keep this retrospective comparison separate from forecasts actually issued in advance. No performance threshold here establishes clinical usefulness.
 
-## A first task for volunteers
+## Campaign timing follow-up
 
 Choose one past season and one disease. In [issue #11](https://github.com/psalovsky/vibe_science/issues/11), link to a dated public campaign announcement and the last national surveillance bulletin published before it. Give the reporting week and the publication date separately. If a date cannot be verified, mark it unknown. A second reader should be able to check the chronology from the links alone.
 

@@ -4,8 +4,9 @@ Open questions in public health and the ecology of human infections. Volunteers 
 
 ## [Vaccines](vaccines/)
 
-Can public health teams learn anything useful about future influenza and COVID-19 waves before they announce vaccination campaigns? [Help check the timeline](vaccines/#a-first-task-for-volunteers).
+Does a wider spread of infection always coincide with milder disease? We review published population evidence for COVID-19 and influenza separately. [Start with one paper](vaccines/START.md).
 
-| Project | First question | Status |
+| Project | Question | Status |
 | --- | --- | --- |
-| [Vaccine Prediction](vaccine-prediction/) | Can quiet weeks inform forecasts of influenza and COVID-19 admissions in Spain? | Proposed study · [Discussion #11](https://github.com/psalovsky/vibe_science/issues/11) |
+| [Spread and severity](vaccines/#three-hypotheses-to-challenge) | Can age differences or incomplete follow-up explain an apparent fall in fatality risk? | Primary review · Three hypotheses |
+| [Vaccine Prediction](vaccine-prediction/) | Can earlier reports improve forecasts of hospital admissions in Spain? | Secondary pilot · [Discussion #11](https://github.com/psalovsky/vibe_science/issues/11) |
