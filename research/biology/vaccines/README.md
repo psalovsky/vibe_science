@@ -10,7 +10,9 @@ Open community proposal by Pavel Salovskii · 22 December 2026 · No validated f
 
 **Research programme 0.2 · 22 December 2026 · Open evidence review.** Our primary question is whether the risk of death per infection consistently falls as infections become more widespread. The original conjecture attributes such a decline to viral evolution. Changes in population immunity, detection, care and age distribution could produce similar observations. A trend in a population cannot by itself identify a biological mechanism.
 
-[Start a review](START.md) · [Secondary hospital forecasting pilot](#secondary-hospital-forecasting-pilot) · [Background and permissions](../vaccine-prediction/sources.md)
+[Start a review](START.md) · [Review round of 22 December 2026](reviews/) · [Secondary hospital forecasting pilot](#secondary-hospital-forecasting-pilot) · [Background and permissions](../vaccine-prediction/sources.md)
+
+> **First round reviewed, 22 December 2026.** Neither starting point named below can test H1 through H3. The COVID-19 reference reports a *cumulative* IFR whose four time points are nested accumulations of one growing cohort, and its time effect is constrained to be negative; for influenza, a one-day screen of 29 references found no eligible study. Both verdicts are "ineligible", which is a statement about those sources and not about nature. Read the [four records and next actions](reviews/).
 
 A population can have more infections because people have more contact. An increase in infections alone does not measure intrinsic transmissibility. The risk of death among all infected people (IFR), among diagnosed cases (CFR) and among hospital patients has three different denominators. Only the first addresses our primary outcome. Keep each estimate with its population, observation period and uncertainty.
 
@@ -24,8 +26,8 @@ A population can have more infections because people have more contact. An incre
 
 ### How to review the evidence
 
-1. **Start with COVID-19.** The [2022 Lancet analysis](https://pubmed.ncbi.nlm.nih.gov/35219376/) describes age standardisation and time variation before vaccination. First check whether it reports the within-wave comparisons needed here. A cross-country difference or an average over several waves cannot settle H1.
-2. **Review influenza separately.** Search published human population studies for the same outcomes. A report of admissions per resident cannot substitute for IFR. For example, the [CDC FluSurv-NET dashboard](https://gis.cdc.gov/GRASP/Fluview/FluHospRates.html) illustrates reporting delays for hospital admissions. It cannot resolve H3 about deaths per infection.
+1. **Start with COVID-19.** The [2022 Lancet analysis by the COVID-19 Forecasting Team](https://pubmed.ncbi.nlm.nih.gov/35219376/) describes age standardisation and time variation before vaccination. First check whether it reports the within-wave comparisons needed here. A cross-country difference or an average over several waves cannot settle H1. **Checked on 22 December 2026: it does not, and cannot** — see [the evidence record](reviews/2026-12-22-covid-ifr-lancet-2022.md). Use it as background on age-specific IFR instead.
+2. **Review influenza separately.** Search published human population studies for the same outcomes. A [first screen](reviews/2026-12-22-influenza-screening.md) of 29 references found none eligible and needs a second reader. A report of admissions per resident cannot substitute for IFR. For example, the [CDC FluSurv-NET dashboard](https://gis.cdc.gov/GRASP/Fluview/FluHospRates.html) illustrates reporting delays for hospital admissions. It cannot resolve H3 about deaths per infection.
 3. **Record selection before interpretation.** Log the literature search date, search terms, all screened references, reasons for exclusion and overlapping populations. Include contrary findings. Use each paper's wave boundaries and allow time for outcomes to be observed. Exclude comparisons that mix denominators or lack a stated follow-up period.
 4. **Review independently.** Have two readers classify each comparison as consistent, contradictory, inconclusive or ineligible for each claim. Use a published uncertainty interval for the change when available. Do not infer a statistically clear change from point estimates alone. Resolve disagreements with an exact table or passage reference.
 5. **Publish a record of uncertainty.** Report comparisons by disease, period and outcome. Count overlapping studies only once per population and period. Do not pool incompatible estimates. If no eligible study remains, say so. A handful of consistent observations cannot prove an inevitable trend.
@@ -44,6 +46,8 @@ From the repository root, run these commands with Python 3.10 or later. No packa
 python -B -m doctest -v research/biology/vaccines/run.py
 python -B research/biology/vaccines/run.py --demo
 ```
+
+> **Stage 1 audited, 22 December 2026 · not yet eligible.** The indicator is a *proxy*: a weighted severe-acute-respiratory-infection hospitalisation rate multiplied by weekly test positivity, from sentinel hospitals in participating communities. It is a modelled estimate, not a count of diagnosed admissions, and the wording throughout this section should be read with that in mind. The bulletin's reuse terms conflict between two official sources, so link to the bulletins rather than copying their figures. [Source log](../vaccine-prediction/2026-12-22-sivira-source-log.md).
 
 | Stage | Work | Evidence needed to proceed |
 | --- | --- | --- |

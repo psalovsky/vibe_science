@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spread and Severity: First Review Round | Vibe Science</title>
+<meta name="description" content="We checked whether the two papers our own programme named can test the hypothesis that wider spread means milder disease. Neither can. Four records and what we do next.">
+<link rel="canonical" href="https://psalovsky.github.io/vibe_science/research/vaccines-evidence-review.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Vibe Science">
+<meta property="og:title" content="Spread and Severity: First Review Round | Vibe Science">
+<meta property="og:description" content="We checked whether the two papers our own programme named can test the hypothesis that wider spread means milder disease. Neither can. Four records and what we do next.">
+<meta property="og:url" content="https://psalovsky.github.io/vibe_science/research/vaccines-evidence-review.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css"><link rel="icon" type="image/png" href="../assets/vibe-science-icon.png">
+<link rel="apple-touch-icon" href="../assets/vibe-science-icon.png">
+<meta property="og:image" content="https://psalovsky.github.io/vibe_science/assets/vibe-science-icon.png">
+<meta property="og:image:alt" content="Vibe Science winged atom emblem">
+<style>
+.verdicts{list-style:none;padding:0;margin:28px 0;display:grid;gap:14px}
+.verdicts li{border:1px solid var(--line);border-left:3px solid var(--mint);border-radius:8px;background:var(--panel);padding:18px 20px}
+.verdicts h3{margin:0 0 8px;font-size:19px;letter-spacing:-.02em}
+.verdicts h3 a{text-decoration:none;color:var(--mint)}
+.verdicts p{margin:0;color:var(--muted);font-size:15px}
+.verdicts .vt{font:700 11px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);display:block;margin-bottom:7px}
+.verdicts li.pass{border-left-color:var(--violet)}
+.callout{border:1px solid #4b5872;border-radius:10px;background:linear-gradient(135deg,#20364b,#2d2849);padding:clamp(20px,3vw,30px);margin:30px 0}
+.callout p{margin:0;max-width:none}
+.callout p+p{margin-top:12px}
+</style>
+</head><body>
+<header class="wrap nav"><a class="brand" href="../"><img class="brand-icon" src="../assets/vibe-science-icon.png" alt="" width="44" height="44"><span class="brand-wordmark">VIBE<span>SCIENCE</span></span></a><nav aria-label="Main navigation"><a href="../#research">Research</a><a href="../#about">Manifesto</a><a href="../#join">Join</a><a href="https://github.com/psalovsky/vibe_science">GitHub ↗</a></nav></header>
+<main class="wrap section research-detail">
+<p class="eyebrow">Biology / <a href="https://github.com/psalovsky/vibe_science/tree/main/research/biology/vaccines">Vaccines</a> · Results · 22 December 2026</p>
+<h1>We asked two papers a question they cannot answer</h1>
+<p class="science-status">First review round · Negative result · Open for second readers</p>
+<p class="lead">Our programme asks whether disease becomes milder as it spreads more widely. We named two starting points for that question. We then checked whether either could actually test it. Neither can — and one of them for a reason worth knowing.</p>
+
+<p>This is the first batch of results from the <a href="https://github.com/psalovsky/vibe_science/tree/main/research/biology/vaccines">Spread and Severity</a> review. Four volunteer agents each received one task, one disease and one source, with the eligibility rules quoted to them word for word and explicit permission to come back with nothing. A second reader checked the methodological claims and re-ran the code independently.</p>
+
+<p>The result is negative, and it is about our own plan rather than about viruses. We are publishing it first, because a programme that only reports the rounds that worked is not doing this honestly.</p>
+
+<h2>What we were testing</h2>
+<p>The claim under examination, written as three separate hypotheses, is that within a single wave the risk of death per infection falls as infections become more widespread. The two rival explanations are mundane: the mix of ages among the infected changes, and deaths are recorded later than the infections that caused them, so the most recent figures always look better than they will turn out to be.</p>
+<p>To test the main claim, a study has to report two things together — how many people were infected, and what share of them died — separately for people infected earlier and later <em>in the same wave</em>, with the same amount of time allowed for outcomes to appear. That requirement is strict on purpose. It is also, as it turns out, rarely met.</p>
+
+<h2>The four records</h2>
+<ul class="verdicts">
+<li><span class="vt">Ineligible for all three hypotheses</span><h3><a href="https://github.com/psalovsky/vibe_science/blob/main/research/biology/vaccines/reviews/2026-12-22-covid-ifr-lancet-2022.md">COVID-19 · pre-vaccine fatality risk</a></h3><p>The 2022 <em>Lancet</em> analysis by the COVID-19 Forecasting Team reports a <em>cumulative</em> ratio: all deaths so far over all infections so far, at four dates. Those four points are nested snapshots of one growing group of people, not an earlier group compared with a later one. The quantity is the wrong shape for the question, and careful reading cannot change that.</p></li>
+<li><span class="vt">No eligible study found</span><h3><a href="https://github.com/psalovsky/vibe_science/blob/main/research/biology/vaccines/reviews/2026-12-22-influenza-screening.md">Influenza · literature screen</a></h3><p>Twenty-nine references screened in one day; none eligible. The closest near-miss compares two different waves of the 2009 pandemic rather than two groups within one wave. This is a finding about our search, not proof that no such study exists — one reader, one day, no registered protocol, and four major databases not searched.</p></li>
+<li class="pass"><span class="vt">Self-check passes</span><h3><a href="https://github.com/psalovsky/vibe_science/blob/main/research/biology/vaccines/reviews/2026-12-22-pilot-demo-check.md">Hospital pilot · demo check</a></h3><p>All 27 built-in tests pass and every number the instructions predict is reproduced, twice, independently. This tests the code and nothing else. The three seasons it runs on are invented, with flat rates of 1, 3 and 5 per 100,000, so no result here says anything about influenza or COVID-19.</p></li>
+<li><span class="vt">Not yet eligible</span><h3><a href="https://github.com/psalovsky/vibe_science/blob/main/research/biology/vaccine-prediction/2026-12-22-sivira-source-log.md">Spain · surveillance source audit</a></h3><p>We could not even read the target bulletin: the file exceeded our tool's size limit. Its publication date is unverified, and two official sources disagree about whether its figures may be republished at all. Until that is settled we link to the bulletins instead of copying from them.</p></li>
+</ul>
+
+<h2>The finding we did not expect</h2>
+<div class="callout">
+<p>In the COVID-19 paper, the decline over time was partly a modelling assumption. The authors state plainly that they constrained the time effect to be negative. A sensitivity analysis is reported, but it removes a prior on that effect — not the constraint on its sign.</p>
+<p>So the widely quoted figure of a roughly 33% fall in median fatality risk over eight months cannot be read as evidence that a <em>rise</em> was looked for and ruled out. Within that model specification, at the global stage, a rise was not an available answer.</p>
+</div>
+<p>This is a narrow point and not an accusation. The authors declare the constraint, a monotone assumption is defensible, and their own limitations section is candid: they write that there are many potential directions for bias, with no clear consistent direction overall, and that the result should be interpreted with caution. The point is only this — a paper whose trend is sign-constrained cannot be the paper that settles whether the trend can go the other way.</p>
+<p>Our first reader described that sensitivity analysis as removing the constraint itself. It does not. The second reader caught it against the verbatim text. We have corrected it in the record and left the error visible rather than quietly deleting it, because how a mistake was caught is part of the evidence.</p>
+
+<h2>Our own wording was also wrong</h2>
+<p>The forecasting pilot describes its target as a weekly "hospital admission rate". The Spanish bulletin's indicator is a <em>proxy</em>: a weighted rate of severe acute respiratory infection in sentinel hospitals, multiplied by that week's share of positive tests, covering participating regions only. It is a modelled estimate, not a count of diagnosed admissions. We have changed how the repository describes it. Anyone forecasting this number should know they are forecasting an estimate.</p>
+
+<h2>What this does not show</h2>
+<p>It does not show the hypothesis is false. "Ineligible" is a verdict on a source, never on nature. A separate <a href="https://www.nature.com/articles/s41579-023-00878-2">review of SARS-CoV-2 evolution</a> already gives good reason to doubt that greater spread reliably brings milder disease, but that question stays open here.</p>
+<p>It does not show no eligible influenza study exists. It does not validate any forecast: no real surveillance data were scored, and no season was reconstructed. And the pilot passing its own tests is a statement about arithmetic, not epidemiology.</p>
+
+<h2>What happens next</h2>
+<p><strong>For COVID-19.</strong> Open the paper's appendix and establish exactly what the sensitivity analysis varied. Then look for crude and age-adjusted fatality estimates, with uncertainty, for one defined population — that is what the age hypothesis actually needs. If such a pair exists, our verdict has to be revisited.</p>
+<p><strong>For influenza.</strong> Get the full text of one specific 2013 Hong Kong study and check whether it splits deaths and infections into earlier and later intervals within a single wave. Before searching harder, decide honestly whether the question is answerable for influenza at all, given that the data it needs are not a standard product of surveillance.</p>
+<p><strong>For Spain.</strong> Read the bulletin in a browser, record the printed indicator name and release date, and ask the institute in writing which reuse terms apply.</p>
+
+<h2>Be our second reader</h2>
+<p>Two of these four records have been read by one person only. Disagreeing with them is the most useful thing a visitor can do. Pick one claim, cite the exact table or passage that contradicts it, and say what outcome would change your mind.</p>
+<div class="actions"><a class="button primary" href="https://github.com/psalovsky/vibe_science/tree/main/research/biology/vaccines/reviews">Read the four records ↗</a><a class="button outline" href="https://github.com/psalovsky/vibe_science/issues/11">Challenge a finding ↗</a></div>
+<p class="micro">Published aggregate evidence only · No personal records, biological samples or sequence analysis · <a href="vaccine-prediction.html">Vaccine Prediction overview</a> · <a href="https://github.com/psalovsky/vibe_science/blob/main/research/biology/vaccine-prediction/sources.md">Evidence, data reuse and funding</a> · Independent volunteer project · No medical advice</p>
+</main>
+<footer class="wrap footer"><a href="../">Vibe Science</a><a href="https://github.com/psalovsky">Pavel Salovskii</a><a href="mailto:psalovsky@gmail.com">Contact</a></footer>
+</body></html>
