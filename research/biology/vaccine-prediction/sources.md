@@ -1,6 +1,6 @@
 # Evidence, data reuse and funding
 
-Reviewed 22 December 2026. [Project](README.md) · [Study plan](protocol.md)
+Reviewed 22 December 2026. [Project](README.md) · [Study plan](protocol.md) · [Affiliation and funding routes](affiliation.md)
 
 ## Read the indicators first
 
@@ -35,5 +35,7 @@ On 17 December 2026 Anthropic announced [Claude Conjectures](https://www.anthrop
 Anthropic announced up to $100 million across the programme. An initial award provides $120,000 in cash including up to $20,000 for indirect costs, plus $100,000 in Claude credits. The programme funds one project per catalogue entry. Applicants need academic or nonprofit affiliation, institutional approval and Claude Team or Enterprise access in a [supported region](https://www.anthropic.com/legal/supported-regions).
 
 **Fit for this project.** We have identified no matching catalogue entry for this independent forecasting proposal. A standalone volunteer application would not meet the stated requirements. See the [terms](https://conjectures.claude.com/grant-terms) and [FAQ](https://conjectures.claude.com/grants-faq).
+
+[Affiliation and funding routes](affiliation.md) records the published terms of these programmes, what an independent project would need to meet them, and the open questions that remain.
 
 An independent proposal may be a better fit for a collaboration with an academic public-health group. Anthropic’s separate [guest investigator programme](https://www.anthropic.com/news/open-call-guest-investigators-life-sciences) concerns projects proposed by eligible research teams. Its collaboration offer is separate from the cash award.
