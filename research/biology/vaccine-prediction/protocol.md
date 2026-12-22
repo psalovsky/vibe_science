@@ -2,7 +2,7 @@
 
 Version 0.1 · 22 December 2026 · Proposed design, subject to review before evaluation
 
-[Project](README.md) · [Sources and permissions](sources.md)
+[Project](README.md) · [Sources and permissions](sources.md) · [Affiliation and funding routes](affiliation.md)
 
 ## 1. Separate description from prediction
 

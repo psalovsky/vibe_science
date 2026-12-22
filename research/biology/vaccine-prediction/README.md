@@ -3,7 +3,7 @@
 **Vibe Science · Biology · 22 December 2026**  
 Community hypothesis from Pavel Salovskii. Open for criticism and replication. No forecast has been validated.
 
-[Vaccines](../vaccines/) · [Public overview](https://psalovsky.github.io/vibe_science/research/vaccine-prediction.html) · [Study plan](protocol.md) · [Sources, reuse and funding](sources.md) · [Join the discussion](https://github.com/psalovsky/vibe_science/issues/11)
+[Vaccines](../vaccines/) · [Public overview](https://psalovsky.github.io/vibe_science/research/vaccine-prediction.html) · [Study plan](protocol.md) · [Sources, reuse and funding](sources.md) · [Affiliation and funding routes](affiliation.md) · [Join the discussion](https://github.com/psalovsky/vibe_science/issues/11)
 
 ## What happens between waves?
 
